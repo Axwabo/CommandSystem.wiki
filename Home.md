@@ -4,18 +4,18 @@ Welcome to the custom SCP: Secret Laboratory **Command System** wiki!
 
 This documentation covers various topics, most of which are for developers.
 
-## Setup
+# Setup
 
 To set up the plugin, refer to the [README](https://github.com/Axwabo/CommandSystem/)
 
-## For Moderators
+# For Moderators
 
 Check out these articles:
 
 - [[Player Selection Stack | Stack]]
-- [[Custom Player Selectors | Selectors]]
+- [[Advanced Player Selectors | Selectors]]
 
-## Development
+# Development
 
 The [example project](https://github.com/Axwabo/CommandSystem/tree/main/Axwabo.CommandSystem.Example) contains quick samples if you do not want to read the entire documentation.
 
