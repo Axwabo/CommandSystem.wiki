@@ -29,7 +29,7 @@ Example: `forceclass @s Scp173` where `@s` stands for "self".
 | Selector Char | Description                                                           |
 |--------------:|-----------------------------------------------------------------------|
 |             a | Selects all players like the * wildcard + can use [filters](#filters) |
-|             o | All players except the sender, advanced filters don't apply           |
+|             o | All players except the sender                                         |
 |             s | Selects the command sender or self                                    |
 |             r | Random player; a [limit](#limit) can be specified (1 by default)      |
 
@@ -56,7 +56,7 @@ Examples:
 
 **IMPORTANT:** if the filter sequence is not terminated by a `]` character, no further arguments can be processed. This will not cause problems with commands that only take in a player list.
 
-Note: by using the backslash `&bsol;` symbol, you can escape characters to make them part of the filter name or value.
+Note: by using the backslash &bsol; symbol, you can escape characters to make them part of the filter name or value.
 
 Example: `@a[name=first\=second]` will be interpreted that the name value is `first=second`
 
@@ -85,10 +85,11 @@ Examples (player ID):
 |   stack   | `onstack`         | -                      | On the sender's [stack](#stack)  |
 |   curi    | `currentitem`     | **ItemType** range     | Currently held item is in range  |
 |  godmode  | `god`             | -                      | God mode is enabled              |
-|  noclip   | `nc`              | -                      | Noclip is enabled                |
+|  noclip   | `nc`              | -                      | Noclip is permitted              |
 |  health   | `hp`              | **float** range        | HP is in range                   |
 |    ahp    | `artificalhealth` | **float** range        | AHP is in range                  |
 |    hs     | `humeshield`      | **float** range        | HS is in range (SCPs only)       |
+| distance  | `dist`            | **float** range        | Players of distance to self      |
 
 #### Types
 
@@ -105,6 +106,7 @@ You can specify the limit with a number, fraction or these keywords: `all` `half
 
 The fractions and `half` and `quarter` are based on the server's player count, **host excluded**.
 For example, `2/3` on a server with 15 players would equal a limit of 10 players.
+If a fraction results in a decimal value, the amount is ceiled: 2/3 of 16 will be 11.
 
 ### Stack
 
