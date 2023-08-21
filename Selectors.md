@@ -106,7 +106,7 @@ You can specify the limit with a number, fraction or these keywords: `all` `half
 
 The fractions and `half` and `quarter` are based on the server's player count, **host excluded**.
 For example, `2/3` on a server with 15 players would equal a limit of 10 players.
-If a fraction results in a decimal value, the amount is ceiled: 2/3 of 16 will be 11.
+If a fraction results in a floating-point value, the amount is ceiled: 2/3 of 16 will be 11.
 
 ### Stack
 
