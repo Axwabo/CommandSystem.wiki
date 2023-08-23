@@ -2,15 +2,15 @@
 
 The `Axwabo.CommandSystem.CommandBase` class is the core of creating commands.
 
-You can specify common properties using attributes, with resolvers or by overriding them.
+See also: [[targeting commands | Targeting]] [[container commands | Container]]
 
-If you want to register your command in the Remote Admin, Server Console or the Client Console ([what's the difference?](#command-handlers)) using the `Axwabo.CommandSystem.Attributes.CommandTargetAttribute`
+You can specify common properties using attributes, with [[resolvers | Resolvers]] or by overriding them.
+
+Register your command in the Remote Admin, Server Console or the Client Console ([what's the difference?](#command-handlers)) using the `Axwabo.CommandSystem.Attributes.CommandTargetAttribute`
 
 There is an attribute to set each of the following properties: `Name` `Description` `Aliases` `Usage` `MinArguments`
 
-Alternatively, the `Axwabo.CommandSystem.Attributes.CommandPropertiesAttribute` allows you to set almost all of these at once.
-
-[[Custom name resolver attributes | Resolvers]] are also supported.
+Alternatively, the `Axwabo.CommandSystem.Attributes.CommandPropertiesAttribute` allows you to set `Name` `Description` `Aliases` `MinArguments` in one attribute.
 
 A command **must** specify its name in one of the ways described above (otherwise, an exception is thrown) and override the `Execute` method.
 This takes in an `ArraySegment<string>` and a `CommandSender` - and returns a `CommandResult`
