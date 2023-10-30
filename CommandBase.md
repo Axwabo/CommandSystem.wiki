@@ -60,8 +60,16 @@ public sealed class MyCommand : CommandBase
 }
 ```
 
+# CommandResult
 
-## Execution sequence
+Multiple implicit casts make it easier to create a `CommandResult`
+
+- If a string begins with an `!`, it will be marked as a failed result (with the exclamation point trimmed from the start).
+- `(string, bool)` `(bool, string)`
+- `Enum` conversion happens using [[result translation | Translations]]
+    - Up to 4 objects can be passed in using a tuple, for example: `(Enum, object, object)`
+
+# Execution sequence
 
 1. Ensure that the sender is a player if the command is [player-only](#player-only)
 2. Permissions are checked
@@ -69,41 +77,43 @@ public sealed class MyCommand : CommandBase
 4. Minimum argument count is checked
 5. The overriding command's `Execute` method is invoked
 
-### Player only
+## Player only
 
 Add the `PlayerOnlyCommandAttribute` to the class to specify that the command can only be executed by players.
 
 Implement the `IPlayerOnlyCommand` to specify a custom message when the sender is not a player.
-If the `OnNotPlayer` method returns `CommandResult.Null`, the default message is used.
+If the `OnNotPlayer` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 4.
 
-### Pre execution filter
+**WARNING:** only return `CommandResult.Null` if there won't be an attempt to get the player from the sender.
+
+## Pre execution filter
 
 Implement the `IPreExecutionFilter` interface in the command class to add certain custom conditions before the command is executed.
 If the `OnBeforeExecuted` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 4.
 
-## Command Handlers
+# Command Handlers
 
-### Remote Admin
+## Remote Admin
 
 A command registered in this handler can be executed through the Text-Based Remote Admin.
 The base-game handler is `RemoteAdminCommandHandler`
 
 The attribute is `RemoteAdminCommand` which uses `CommandHandlerType.RemoteAdmin`
 
-### Server Console
+## Server Console
 
 These commands can only executed by someone who has access to the dedicated server's console.
 Also known as the `GameConsoleCommandHandler` and not to be confused with the [ClientCommandHandler](#client-console)
 
 The attribute is `ServerCommand` which uses `CommandHandlerType.ServerConsole`
 
-### Client Console
+## Client Console
 
 Client commands are invoked by opening the game console (`~` or &#96;) **on the client**, then typing the command with a `.` prefix.
 
 The attribute is `ClientCommand` which uses `CommandHandlerType.Client`
 
-## Permissions
+# Permissions
 
 **IMPORTANT:** The [NWAPIPermissionSystem plugin](https://github.com/CedModV2/NWAPIPermissionSystem) is required if you're using the Northwood Plugin API instead of EXILED.
 
@@ -120,7 +130,7 @@ or by adding one of the following attributes from the `Axwabo.CommandSystem.Perm
 Multiple permission attributes can be specified and if there is more than one, they will be combined into a
 `CombinedPermissionChecker` which ensures all permissions are present.
 
-### Custom Permissions
+## Custom Permissions
 
 A `CommandBase` itself may implement the `IPermissionChecker` interface and will also be resolved as a permission checker.
 

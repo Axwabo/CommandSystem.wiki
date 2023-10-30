@@ -19,7 +19,7 @@ Example:
 
 **IMPORTANT:** a stack may only contain `1024` lists. There is no limit to how many players an individual list can contain, however, one list cannot contain the same player twice.
 
-## Commands
+# Commands
 
 | Name           | Description                                                                     |
 |----------------|---------------------------------------------------------------------------------|
@@ -30,7 +30,7 @@ Example:
 | stackPush      | Pushes the given players onto the selection stack                               |
 | stackReverse   | Reverses the order of the lists, making the last list the first                 |
 
-## Duplication Indexes
+# Duplication Indexes
 
 **IMPORTANT:** duplication cannot be performed if the amount of list(s) to add would overflow the max stack size of `1024` 
 
@@ -46,4 +46,4 @@ The order of added lists will depend on the order which indexes were specified, 
 
 Index 0 is the topmost (first) list, 1 is second, etc.
 
-Example: `stackDuplicate 0,3,4,2` - psuhes the first, fourth, fifth, and finally the third list.
+Example: `stackDuplicate 0,3,4,2` - pushes the first, fourth, fifth, and finally the third list.

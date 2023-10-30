@@ -14,7 +14,7 @@ By patching the `RAUtils.ProcessPlayerIdOrNamesList` method, vanilla commands ca
 
 **IMPORTANT:** the default configuration prevents this system from selecting the host player. If you want to be able to select the host, enable it in the config.
 
-## Basics
+# Basics
 
 A simple way to select all players is by passing in the `*` character instead of the player ID list.
 
@@ -33,7 +33,7 @@ Example: `forceclass @s Scp173` where `@s` stands for "self".
 |             s | Selects the command sender or self                                    |
 |             r | Random player; a [limit](#limit) can be specified (1 by default)      |
 
-## Filters
+# Filters
 
 Advanced filters specify additional requirements for a player to be selected.
 
@@ -60,7 +60,7 @@ Note: by using the backslash &bsol; symbol, you can escape characters to make th
 
 Example: `@a[name=first\=second]` will be interpreted that the name value is `first=second`
 
-### Ranges
+## Ranges
 
 Some filters allow the use of value ranges. These ranges can specify the minimum and/or maximum value.
 Two values must be separated by a double-dot `..` sequence (start or end is optional).
@@ -72,7 +72,7 @@ Examples (player ID):
 - `12..26` IDs that are at least 12 and 26 at most
 - `8` a static value indicating that an exact match is required
 
-### Preset Filters
+## Preset Filters
 
 |   Name    | Aliases           | Value Type             | Player Condition                 |
 |:---------:|-------------------|------------------------|----------------------------------|
@@ -91,13 +91,13 @@ Examples (player ID):
 |    hs     | `humeshield`      | **float** range        | HS is in range (SCPs only)       |
 | distance  | `dist`            | **float** range        | Players of distance to self      |
 
-#### Types
+### Types
 
 - an `int` is a whole number (not a fraction), like `15` or `321`
 - a `float` is a floating-point value, such as `420.69` and is compatible with the value range: `6.9..420`
 - [[Enum Values | Enums]] contains the list of special values used by filters
 
-### Limit
+## Limit
 
 The `limit` filter can specify the maximum amount of players to select.
 Only the random selector has a limit of 1 by default; others have no predefined limit.
@@ -108,7 +108,7 @@ The fractions and `half` and `quarter` are based on the server's player count, *
 For example, `2/3` on a server with 15 players would equal a limit of 10 players.
 If a fraction results in a floating-point value, the amount is ceiled: 2/3 of 16 will be 11.
 
-### Stack
+## Stack
 
 The stack filter determines whether the target is present on any of the sender's [[selection stack | Stack]] lists.
 

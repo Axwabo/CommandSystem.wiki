@@ -1,0 +1,113 @@
+﻿# Targeting Commands
+
+Targeting commands are executed on select players based on arguments.
+
+The player list is obtained using `RAUtils.ProcessPlayerIdOrNamesList` (overwritten by `Axwabo.CommandSystem.Patches.ProcessPlayersListPatch::ProcessPlayerIdOrNamesList`)
+
+See also: [[custom player selectors | Selectors]]
+
+# UnifiedTargetingCommand
+
+Supplies the player list as an argument to execute the command.
+
+A subclass of this type must override the method `ExecuteOnTargets(List<ReferenceHub>, ArraySegment<string>, CommandSender)`
+
+Specifying the following members (which are used by [SeparatedTargetingCommand](#separatedtargetingcommand)) is possible by using attributes or [[resolvers | Resolvers]]: `IAffectedMultiplePlayersMessageGenerator` `IAffectedAllPlayersMessageGenerator` `IAffectedOnePlayerMessageGenerator` `ITargetSelectionManager`
+
+Example:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using Axwabo.CommandSystem.Attributes;
+using Axwabo.CommandSystem.Commands;
+using CustomPlayerEffects;
+
+[CommandProperties(CommandHandlerType.RemoteAdmin, "speed", "Grants an infinite speed boost of 20% to the specified players.")]
+public sealed class SpeedCommand : UnifiedTargetingCommand
+{
+
+    protected override CommandResult ExecuteOnTargets(List<ReferenceHub> targets, ArraySegment<string> arguments, CommandSender sender)
+    {
+        foreach (var hub in targets)
+            hub.playerEffectsController.GetEffect<MovementBoost>().ServerSetState(20);
+        return "Speed granted!";
+    }
+
+}
+```
+
+Override the `OnNoTargetsFound(ArraySegment<string> originalArguments, ArraySegment<string> postParsingArguments, CommandSender sender)` method to handle the case where no targets were found.
+
+The default no targets found message can be overwritten by adding a `Axwabo.CommandSystem.Attributes.Targeting.NoTargetsMessageAttribute`
+
+# TargetSelectionManager
+
+The `ITargetSelectionManager` can be implemented by the command class, an attribute or [[resolved | Resolvers]]
+
+- Method `bool IsEveryoneAffected(int)` should return whether all targets have been successfully processed
+
+- Inherits the interface `IShouldAffectSpectators`: property `AffectSpectators` determines whether spectators should be considered command targets
+
+- Inherits the interface `ITargetFilteringPolicy`: method `bool FilterTarget(ReferenceHub)` should return whether the player should be affected based on an extra condition
+
+If the command implements the `IShouldAffectSpectators` interface, its `AffectSpectators` property is stored upon initialization. The default behavior is `true` but you can also change this using the `Axwabo.CommandSystem.Attributes.Targeting.ShouldAffectSpectatorsAttribute`
+
+# SeparatedTargetingCommand
+
+Calls the same method per target. The results are [combined into one](#combining-results).
+
+A subclass of this type must override the `ExecuteOn(ReferenceHub, ArraySegment<string>, CommandSender)` method.
+
+Example:
+
+```csharp
+using System;
+using Axwabo.CommandSystem.Attributes;
+using Axwabo.CommandSystem.Commands;
+using InventorySystem;
+
+[CommandProperties(CommandHandlerType.RemoteAdmin, "giveFlashlight")]
+public sealed class GiveFlashlight : SeparatedTargetingCommand
+{
+
+    protected override CommandResult ExecuteOn(ReferenceHub target, ArraySegment<string> arguments, CommandSender sender)
+    {
+        // if the flashlight was not added, ServerAddItem returns null
+        // ItemBase (UnityEngine.Object) is casted to a bool (false if null)
+        // then, the bool is converted to a CommandResult
+        return (bool) target.inventory.ServerAddItem(ItemType.Flashlight);
+    }
+
+}
+```
+
+# Combining Results
+
+Default output examples:
+
+- None affected: `No players were affected.`
+- On 1 success: `Done! The request affected Nickname.`
+- On more than 1 success: `Done! The request affected 4 players.`
+
+Use the following attributes to set static messages:
+
+- `AffectedMultiplePlayersMessageAttribute` (amount is passed as a format argument)
+- `AffectedOnePlayerMessageAttribute` (player's nickname is passed as a format argument)
+- `NoPlayersAffectedMessageAttribute`
+- `StaticTargetingMessagesAttribute`
+
+Failed executions are not displayed by default.
+
+## ICustomResultCompiler
+
+An `ICustomResultCompiler` may be specified by implementing the interface or by specifying it through the use of attributes or [[resolvers | Resolvers]]
+
+The custom compiler has to implement the method `CommandResult? CompileResultCustom(List<CommandResultOnTarget> success, List<CommandResultOnTarget> failures)`
+
+If `CommandResult.Null` is returned, a message will be generated using the default method.
+
+Recommended extension methods from `Axwabo.CommandSystem.Extensions`
+
+- `string JoinResults(this IEnumerable<CommandResultOnTarget> results, string separator, bool includeNicknames)`
+- `string CombineNicknames(this IEnumerable<CommandResultOnTarget> results, string separator)`

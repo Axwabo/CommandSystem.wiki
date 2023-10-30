@@ -26,7 +26,7 @@ public sealed class MyContainerCommand : ContainerCommand
 **IMPORTANT:** All class-based subcommands must inherit `CommandBase` and flagged as a subcommand using one of the following ways:
 
 - Add the `Axwabo.CommandSystem.Attributes.Containers.UsesSubcommandsAttribute` to the container command and specify the types of subcommands (see above example)
-- Add the `Axwabo.CommandSystem.Attributes.Containers.SubcommandOfContainer` to a subcommand class and specify the container command type as such:
+- Add the `Axwabo.CommandSystem.Attributes.Containers.SubcommandOfContainerAttribute` to a subcommand class and specify the container command type as such:
 
 ```csharp
 using System;
@@ -47,7 +47,7 @@ public sealed class Subcommand3 : CommandBase
 }
 ```
 
-## Method-based subcommands
+# Method-based subcommands
 
 Methods in the container command's class can also be created to register subcommands. The requirements are the following:
 
