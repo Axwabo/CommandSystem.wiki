@@ -41,6 +41,19 @@ Override the `OnNoTargetsFound(ArraySegment<string> originalArguments, ArraySegm
 
 The default no targets found message can be overwritten by adding a `Axwabo.CommandSystem.Attributes.Targeting.NoTargetsMessageAttribute`
 
+# Execution Sequence
+
+1. [[CommandBase execution sequence | CommandBase#execution-sequence]]
+2. A [targeting pre-execution filter](#pre-execution-filter) may intercept the execution here
+3. Check for at least one target
+4. `MinArgumentsWithoutTargets` new argument count is checked
+5. The targeting command's `ExecuteOnTargets` method is called
+
+## Pre execution filter
+
+Implement the `ITargetingPreExecutionFilter` interface in the command class to add certain custom conditions before the command is executed.
+If the `OnBeforeExecuted` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 3.
+
 # TargetSelectionManager
 
 The `ITargetSelectionManager` can be implemented by the command class, an attribute or [[resolved | Resolvers]]

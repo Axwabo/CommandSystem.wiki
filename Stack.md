@@ -4,9 +4,9 @@ The selection stack allows users to store multiple lists of players and use them
 
 When a list of players is pushed onto the stack, it will be the list used with the next command.
 
-See [[player selectors | Selectors]] on how to use the stack with commands.
+See [[player selectors | Selectors#stack]] on how to use the stack with commands.
 
-Additionally, the `@stack` [[RA option | Options]] can be enabled to select players on the stack in the Remote Admin GUI.
+Additionally, the `@stack` [[RA option | Options#stack]] can be enabled to select players on the stack in the Remote Admin GUI.
 Execute the `raOpt show @stack` command to make the option visible.
 
 Example:
@@ -32,7 +32,7 @@ Example:
 
 # Duplication Indexes
 
-**IMPORTANT:** duplication cannot be performed if the amount of list(s) to add would overflow the max stack size of `1024` 
+**IMPORTANT:** duplication cannot be performed if the amount of list(s) to add would overflow the max stack size of `1024`
 
 If no index is specified, the topmost list is duplicated.
 
