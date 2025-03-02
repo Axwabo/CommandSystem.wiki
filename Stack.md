@@ -17,7 +17,8 @@ Example:
 
    The first list is popped (removed) from the stack. List `@a` becomes first.
 
-**IMPORTANT:** a stack may only contain `1024` lists. There is no limit to how many players an individual list can contain, however, one list cannot contain the same player twice.
+> [!IMPORTANT]
+> A stack may only contain `1024` lists. There is no limit to how many players an individual list can contain, however, one list cannot contain the same player twice.
 
 # Commands
 
@@ -32,7 +33,8 @@ Example:
 
 # Duplication Indexes
 
-**IMPORTANT:** duplication cannot be performed if the amount of list(s) to add would overflow the max stack size of `1024`
+> [!NOTE]
+> Duplication cannot be performed if the amount of list(s) to add would overflow the max stack size of `1024`
 
 If no index is specified, the topmost list is duplicated.
 

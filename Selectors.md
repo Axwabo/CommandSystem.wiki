@@ -3,7 +3,7 @@
 The base-game system uses player ID interpolation.
 IDs are separated by a `.` character, e.g. `noclip 11.18.35 enable`
 
-This is especially difficult to use when having to execute a command not accessible from the Remote Admin GUI (addcandy).
+This is especially difficult to use when having to execute a command not accessible from the Remote Admin GUI (e.g. `addcandy`).
 
 Although the sequence can be copied by using the `Request Data` menu, it might be impractical.
 
@@ -12,7 +12,8 @@ Although the sequence can be copied by using the `Request Data` menu, it might b
 The base-game player selection system has been extended with Minecraft-like selectors.
 By patching the `RAUtils.ProcessPlayerIdOrNamesList` method, vanilla commands can also use this feature.
 
-**IMPORTANT:** the default configuration prevents this system from selecting the host player. If you want to be able to select the host, enable it in the config.
+> [!IMPORTANT]
+> The default configuration prevents this system from selecting the host player. If you want to be able to select the host, enable it in the config.
 
 # Basics
 
@@ -40,6 +41,9 @@ Advanced filters specify additional requirements for a player to be selected.
 To add filters to a basic selector, use brackets `[]` and put the requirements between the pair.
 Conditions must be separated by `,` commas.
 
+> [!IMPORTANT]
+> If the filter sequence is not terminated by a `]` character, no further arguments can be processed. This will not cause problems with commands that only take in a player list.
+
 Multiple advanced selectors take in a value which is provided after an `=` character.
 
 Filter names and values (except the ones marked with *) are trimmed: whitespaces are removed at the start and end of the string.
@@ -54,9 +58,8 @@ Examples:
 - `@r[role=FacilityGuard,!noclip]`
 - `@r[team!=SCPs , team=!classd]`
 
-**IMPORTANT:** if the filter sequence is not terminated by a `]` character, no further arguments can be processed. This will not cause problems with commands that only take in a player list.
-
-Note: by using the backslash &bsol; symbol, you can escape characters to make them part of the filter name or value.
+> [!TIP]
+> By using the backslash `\` symbol, you can escape characters to make them part of the filter name or value.
 
 Example: `@a[name=first\=second]` will be interpreted that the name value is `first=second`
 
@@ -94,7 +97,7 @@ Examples (player ID):
 ### Types
 
 - an `int` is a whole number (not a fraction), like `15` or `321`
-- a `float` is a floating-point value, such as `420.69` and is compatible with the value range: `6.9..420`
+- a `float` is a floating-point value, such as `0.1991` and is compatible with the value range: `0.1991..420`
 - [[Enum Values | Enums]] contains the list of special values used by filters
 
 ## Limit

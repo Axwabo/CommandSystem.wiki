@@ -13,12 +13,12 @@ Remote Admin Options allow developers to add custom functionality to the 4 `Requ
 
 Some options may act as a method to select players. See: [Stack](#stack)
 
-**IMPORTANT:** the `External Lookup` button is disabled unless you have specified the lookup mode the remote admin config (`config_remoteadmin.txt`). Add the following to enable it:
-
-```yaml
-external_player_lookup_mode: urlonly
-external_player_lookup_url: ''
-```
+> [!IMPORTANT]
+> The `External Lookup` button is disabled unless you have specified the lookup mode the remote admin config (`config_remoteadmin.txt`). Add the following to enable it:
+> ```yaml
+> external_player_lookup_mode: urlonly
+> external_player_lookup_url: ''
+> ```
 
 # Commands
 
@@ -82,7 +82,8 @@ public sealed class PongOption : RemoteAdminOptionBase
 
 Override the `string GenerateDisplayText(CommandSender)` method to create dynamic text.
 
-**IMPORTANT:** all options are hidden by default to prevent cluttering the RA GUI. Add the `Axwabo.CommandSystem.Attributes.RaExt.VisibleByDefaultAttribute` to the option class to make it visible.
+> [!IMPORTANT]
+> Options are hidden by default to prevent cluttering the RA GUI. Add the `Axwabo.CommandSystem.Attributes.RaExt.VisibleByDefaultAttribute` to the option class to make it visible.
 
 ## ID Assignment
 
@@ -95,7 +96,7 @@ Otherwise, the user-specified ID will be prefixed as follows:
 - The ID is prepended with `@` if the option can be used as a standalone selector, specified in one of the following ways:
   - Add the `Axwabo.CommandSystem.Attributes.RaExt.StandaloneSelectorAttribute`
   - Add the `Axwabo.CommandSystem.Attributes.RaExt.RemoteAdminOptionPropertiesAttribute` and set property `CanBeUsedAsStandaloneSelector` to true
-  - Implement the interface and set property `CanBeUsedAsStandaloneSelector` to true
+  - Implement the interface `Axwabo.CommandSystem.RemoteAdminExtensions.Interfaces.IStandaloneSelectorOption` and set property `CanBeUsedAsStandaloneSelector` to true
 - Otherwise, the ID will start with `$`
 
 ## Permissions

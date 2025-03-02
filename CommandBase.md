@@ -12,15 +12,16 @@ There is an attribute to set each of the following properties: `Name` `Descripti
 
 Alternatively, the `Axwabo.CommandSystem.Attributes.CommandPropertiesAttribute` allows you to set `Name` `Description` `Aliases` `MinArguments` in one attribute.
 
-A command **must** specify its name in one of the ways described above (otherwise, an exception is thrown) and override the `Execute` method.
-This takes in an `ArraySegment<string>` and a `CommandSender` - and returns a `CommandResult`
+> [!IMPORTANT]
+> A command **must** specify its name in one of the ways described above (otherwise, an exception is thrown) and override the `Execute` method.
+> The latter method takes in an `ArraySegment<string>` and a `CommandSender` - and returns a `CommandResult`
 
 Example:
 
 ```csharp
 using System;
-using Axwabo.CommandSystem;
 using Axwabo.CommandSystem.Attributes;
+using Axwabo.CommandSystem.Commands;
 
 [CommandProperties(CommandHandlerType.RemoteAdmin, "myCommand", "My description", "myAlias")]
 public sealed class MyCommand : CommandBase
@@ -38,10 +39,10 @@ Same command with overrides:
 
 ```csharp
 using System;
-using Axwabo.CommandSystem;
 using Axwabo.CommandSystem.Attributes;
+using Axwabo.CommandSystem.Commands;
 
-[RemoteAdminCommand] // handler types must be specified using attributes
+[RemoteAdminCommand] // handler types must be specified using attributes (if applicable)
 [CommandTarget(CommandHandlerType.RemoteAdmin)] // same as above
 public sealed class MyCommand : CommandBase
 {
@@ -50,7 +51,7 @@ public sealed class MyCommand : CommandBase
 
     public override string Description => "My description";
 
-    public override string[] Aliases { get; } = {"myAlias"};
+    public override string[] Aliases { get; } = ["myAlias"];
 
     protected override CommandResult Execute(ArraySegment<string> arguments, CommandSender sender)
     {
@@ -62,12 +63,32 @@ public sealed class MyCommand : CommandBase
 
 # CommandResult
 
-Multiple implicit casts make it easier to create a `CommandResult`
+A `CommandResult` struct stores the response string and a bool indicating whether the command executed successfully.
 
-- If a string begins with an `!`, it will be marked as a failed result (with the exclamation point trimmed from the start).
-- `(string, bool)` `(bool, string)`
-- `Enum` conversion happens using [[result translation | Translations]]
-    - Up to 4 objects can be passed in using a tuple, for example: `(Enum, object, object)`
+You can create a `CommandResult` in one of the following ways:
+
+- Calling the [string-only constructor](#string-only-constructor)
+- Calling the constructor with signature `(bool, string)` to specify whether the command was successful
+- Invoking the static method `CommandResult.Succeeded(string)`
+- Invoking the static method `CommandResult.Failed(string)`
+
+> [!TIP]
+> Multiple implicit casts make it easier to create a `CommandResult`
+> - `string` (based on the [string-only constructor](#string-only-constructor))
+> - `bool` (response will be `null`)
+> - `(string, bool)` `(bool, string)`
+> - `Enum` conversion happens using [[result translation | Translations]]
+    >   - Up to 4 objects can be passed in using a tuple, for example: `(Enum, object, object)`
+
+> [!CAUTION]
+> When using the implicit string cast, `null` will be converted as a null string, leading to an exception. Use `CommandResult.Null` in nullable result (`CommandResult?`) contexts.
+
+## String-only constructor
+
+Invoking the constructor that only takes in a string will treat the response as failing if it begins with an  `!` (exclamation point).
+The first exclamation point is trimmed from the start.
+
+If you want the `!` symbol to be the first character of your message, create the `CommandResult` in a different way.
 
 # Execution sequence
 
@@ -84,12 +105,17 @@ Add the `PlayerOnlyCommandAttribute` to the class to specify that the command ca
 Implement the `IPlayerOnlyCommand` to specify a custom message when the sender is not a player.
 If the `OnNotPlayer` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 4.
 
-**WARNING:** only return `CommandResult.Null` if there won't be an attempt to get the player from the sender.
+> [!WARNING]
+> Only return `CommandResult.Null` if there won't be an attempt to get the player from the sender.
+> Proceeding with execution when the sender isn't a player might lead to an exception.
 
 ## Pre execution filter
 
 Implement the `IPreExecutionFilter` interface in the command class to add certain custom conditions before the command is executed.
 If the `OnBeforeExecuted` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 4.
+
+> [!CAUTION]
+> Returning `null` will be implicitly converted as a null string, leading to an exception. Use `CommandResult.Null` to allow execution to continue.
 
 # Command Handlers
 
@@ -115,9 +141,7 @@ The attribute is `ClientCommand` which uses `CommandHandlerType.Client`
 
 # Permissions
 
-**IMPORTANT:** The [NWAPIPermissionSystem plugin](https://github.com/CedModV2/NWAPIPermissionSystem) is required if you're using the Northwood Plugin API instead of EXILED.
-
-Most commands are useful if they are restricted to a group of users.
+Most commands should be restricted to certain groups of staff.
 
 You can specify a required permission by [creating your own permission checker](#custom-permissions) and overriding the `Permissions` property
 or by adding one of the following attributes from the `Axwabo.CommandSystem.Permissions` namespace:
@@ -128,7 +152,7 @@ or by adding one of the following attributes from the `Axwabo.CommandSystem.Perm
 - `AllVanillaPermissionsAttribute`
 
 Multiple permission attributes can be specified and if there is more than one, they will be combined into a
-`CombinedPermissionChecker` which ensures all permissions are present.
+`CombinedPermissionChecker` which ensures that all permissions are present.
 
 ## Custom Permissions
 

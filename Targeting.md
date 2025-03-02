@@ -54,6 +54,9 @@ The default no targets found message can be overwritten by adding a `Axwabo.Comm
 Implement the `ITargetingPreExecutionFilter` interface in the command class to add certain custom conditions before the command is executed.
 If the `OnBeforeExecuted` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 3.
 
+> [!CAUTION]
+> Returning `null` will be implicitly converted as a null string, leading to an exception. Use `CommandResult.Null` to allow execution to continue. 
+
 # TargetSelectionManager
 
 The `ITargetSelectionManager` can be implemented by the command class, an attribute or [[resolved | Resolvers]]
@@ -77,19 +80,22 @@ Example:
 ```csharp
 using System;
 using Axwabo.CommandSystem.Attributes;
+using Axwabo.CommandSystem.Attributes.Targeting;
 using Axwabo.CommandSystem.Commands;
 using InventorySystem;
+using InventorySystem.Items;
 
 [CommandProperties(CommandHandlerType.RemoteAdmin, "giveFlashlight")]
+[ShouldAffectSpectators(false)] // don't target spectators
 public sealed class GiveFlashlight : SeparatedTargetingCommand
 {
 
     protected override CommandResult ExecuteOn(ReferenceHub target, ArraySegment<string> arguments, CommandSender sender)
     {
         // if the flashlight was not added, ServerAddItem returns null
-        // ItemBase (UnityEngine.Object) is casted to a bool (false if null)
-        // then, the bool is converted to a CommandResult
-        return (bool) target.inventory.ServerAddItem(ItemType.Flashlight);
+        // ItemBase (UnityEngine.Object) is cast to a bool (false if null)
+        // then, the bool is implicitly converted to a CommandResult
+        return (bool) target.inventory.ServerAddItem(ItemType.Flashlight, ItemAddReason.AdminCommand);
     }
 
 }
