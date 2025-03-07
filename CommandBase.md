@@ -2,7 +2,11 @@
 
 The `Axwabo.CommandSystem.CommandBase` class is the core of creating commands.
 
-See also: [[targeting commands | Targeting]] [[container commands | Container]]
+See also:
+
+- [[how to register commands | Registration]]
+- [[targeting commands | Targeting]]
+- [[container commands | Container]]
 
 You can specify common properties using attributes, with [[resolvers | Resolvers]] or by overriding them.
 
@@ -98,7 +102,7 @@ If you want the `!` symbol to be the first character of your message, create the
 4. Minimum argument count is checked
 5. The overriding command's `Execute` method is invoked
 
-## Player only
+## Player-Only
 
 Add the `PlayerOnlyCommandAttribute` to the class to specify that the command can only be executed by players.
 
@@ -109,7 +113,7 @@ If the `OnNotPlayer` method returns `CommandResult.Null`, the [execution sequenc
 > Only return `CommandResult.Null` if there won't be an attempt to get the player from the sender.
 > Proceeding with execution when the sender isn't a player might lead to an exception.
 
-## Pre execution filter
+## Pre-Execution Filter
 
 Implement the `IPreExecutionFilter` interface in the command class to add certain custom conditions before the command is executed.
 If the `OnBeforeExecuted` method returns `CommandResult.Null`, the [execution sequence](#execution-sequence) continues at step 4.
@@ -163,3 +167,12 @@ The `CheckPermission` method takes in a `CommandSender` and returns a `CommandRe
 If the returned result's `Succeeded` field is false, that signifies a failed permission check.
 
 [[Attribute resolvers | Resolvers]] can be used to add permission checkers to a command.
+
+Built-in, attribute-based and resolved permissions along with the command instance (if it implements `IPermissionChecker`) are aggregated. The return value of `BaseCommandPropertyManager.ResolvePermissionChecker` is:
+
+| Checker Count | Return Value                                    |
+|---------------|-------------------------------------------------|
+| 0             | `null`                                          |
+| 1             | The one permission checker                      |
+| Any other     | A `CombinedPermissionChecker` with all checkers |
+
