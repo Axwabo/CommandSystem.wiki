@@ -33,9 +33,9 @@ using System;
 [AttributeUsage(AttributeTargets.Class)]
 public sealed class ConfiguredDescriptionAttribute : Attribute
 {
-    
+
     public string Key { get; }
-    
+
     public ConfiguredDescriptionAttribute(string key) => Key = key;
 
 }
@@ -50,12 +50,12 @@ using System.Collections.Generic;
 
 public sealed class MyConfig
 {
-    
+
     public Dictionary<string, string> DescriptionTranslations { get; set; } = new()
     {
         {"myCommand", "MyCommand's description"}
     };
-    
+
 }
 ```
 
@@ -100,39 +100,42 @@ using LabApi.Loader.Features.Plugins;
 [ConfiguredDescriptionResolver] // added by RegisterAll
 public sealed class MyPlugin : Plugin<MyConfig>
 {
-    
+
     // plugin properties
-    
+
     public static MyPlugin Instance { get; private set; }
-    
+
     public override void Enable()
     {
         Instance = this;
-        
+
         // method 1
         CommandRegistrationProcessor.RegisterAll(this);
-        
+
         // method 2 (same as RegisterAll)
         CommandRegistrationProcessor.Create(this)
+            .WithTypesFromOriginalAssembly()
             .WithRegistrationAttributesFrom(GetType())
             .Execute();
-        
+
         // method 3 processes a specific class,
         // adding all implemented resolvers 
         CommandRegistrationProcessor.Create(this)
+            .WithTypesFromOriginalAssembly()
             .WithMultiplexResolverObject(new ConfiguredDescriptionResolverAttribute())
             .Execute();
-        
+
         // method 4 explicitly sets what kind of resolvers to add,
         // even if a class implements multiple resolvers
         // the same instance may be reused in different calls
         CommandRegistrationProcessor.Create(this)
+            .WithTypesFromOriginalAssembly()
             .WithDescriptionResolver(new ConfiguredDescriptionResolverAttribute())
             .Execute();
     }
-    
+
     // unregister commands on disable
-    
+
 }
 ```
 

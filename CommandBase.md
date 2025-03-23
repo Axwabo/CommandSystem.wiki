@@ -12,6 +12,9 @@ You can specify common properties using attributes, with [[resolvers | Resolvers
 
 Register your command in the Remote Admin, Server Console or the Client Console ([what's the difference?](#command-handlers)) using the `Axwabo.CommandSystem.Attributes.CommandTargetAttribute`
 
+> [!NOTE]
+> Setting the description is done with the `Axwabo.CommandSystem.Attributes.CommandDescriptionAttribute` and not ~~`System.ComponentModel.DescriptionAttribute`~~
+
 There is an attribute to set each of the following properties: `Name` `Description` `Aliases` `Usage` `MinArguments`
 
 Alternatively, the `Axwabo.CommandSystem.Attributes.CommandPropertiesAttribute` allows you to set `Name` `Description` `Aliases` `MinArguments` in one attribute.
@@ -175,4 +178,3 @@ Built-in, attribute-based and resolved permissions along with the command instan
 | 0             | `null`                                          |
 | 1             | The one permission checker                      |
 | Any other     | A `CombinedPermissionChecker` with all checkers |
-
