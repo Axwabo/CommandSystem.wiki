@@ -97,6 +97,15 @@ The first exclamation point is trimmed from the start.
 
 If you want the `!` symbol to be the first character of your message, create the `CommandResult` in a different way.
 
+# Permissions
+
+Most commands should be restricted to certain groups of staff.
+
+A command itself may implement the `IPermissionChecker` interface to override checking behavior.
+When this interface is implemented, attribute-based permission checkers are not resolved.
+
+See [[the permissions article | Permissions]] for details.
+
 # Execution sequence
 
 1. Ensure that the sender is a player if the command is [player-only](#player-only)
@@ -145,36 +154,3 @@ The attribute is `ServerCommand` which uses `CommandHandlerType.ServerConsole`
 Client commands are invoked by opening the game console (`~` or &#96;) **on the client**, then typing the command with a `.` prefix.
 
 The attribute is `ClientCommand` which uses `CommandHandlerType.Client`
-
-# Permissions
-
-Most commands should be restricted to certain groups of staff.
-
-You can specify a required permission by [creating your own permission checker](#custom-permissions) and overriding the `Permissions` property
-or by adding one of the following attributes from the `Axwabo.CommandSystem.Permissions` namespace:
-
-- `StringPermissionsAttribute`
-- `VanillaPermissionsAttribute`
-- `OneOfVanillaPermissionsAttribute`
-- `AllVanillaPermissionsAttribute`
-
-Multiple permission attributes can be specified and if there is more than one, they will be combined into a
-`CombinedPermissionChecker` which ensures that all permissions are present.
-
-## Custom Permissions
-
-A `CommandBase` itself may implement the `IPermissionChecker` interface and will also be resolved as a permission checker.
-
-The `CheckPermission` method takes in a `CommandSender` and returns a `CommandResult`
-
-If the returned result's `Succeeded` field is false, that signifies a failed permission check.
-
-[[Attribute resolvers | Resolvers]] can be used to add permission checkers to a command.
-
-Built-in, attribute-based and resolved permissions along with the command instance (if it implements `IPermissionChecker`) are aggregated. The return value of `BaseCommandPropertyManager.ResolvePermissionChecker` is:
-
-| Checker Count | Return Value                                    |
-|---------------|-------------------------------------------------|
-| 0             | `null`                                          |
-| 1             | The one permission checker                      |
-| Any other     | A `CombinedPermissionChecker` with all checkers |

@@ -14,7 +14,8 @@ Remote Admin Options allow developers to add custom functionality to the 4 `Requ
 Some options may act as a method to select players. See: [Stack](#stack)
 
 > [!IMPORTANT]
-> The `External Lookup` button is disabled unless you have specified the lookup mode the remote admin config (`config_remoteadmin.txt`). Add the following to enable it:
+> The `External Lookup` button is disabled unless you have specified the lookup mode the remote admin config (`config_remoteadmin.txt`).
+> Add the following to enable it:
 > ```yaml
 > external_player_lookup_mode: urlonly
 > external_player_lookup_url: ''
@@ -101,9 +102,12 @@ Otherwise, the user-specified ID will be prefixed as follows:
 
 ## Permissions
 
-Adding permission attributes to the class or overriding the `AccessibilityPermissions` property allows control over who can access the RA option.
+Adding permission attributes to the class or overriding the `Permissions` property allows control over who can access the RA option.
 
-See also: [[permissions | CommandBase#permissions]]
+An option itself may implement the `IPermissionChecker` interface to override checking behavior.
+When this interface is implemented, attribute-based permission checkers are not resolved.
+
+See [[the permissions article | Permissions]] for details.
 
 ## Visibility
 
