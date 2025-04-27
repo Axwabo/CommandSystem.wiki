@@ -59,6 +59,19 @@
 | 51 | AntiSCP207                 |
 | 52 | GunFRMG0                   |
 | 53 | GunA7                      |
+| 54 | Lantern                    |
+| 55 | SCP1344                    |
+| 56 | Snowball                   |
+| 57 | Coal                       |
+| 58 | SpecialCoal                |
+| 59 | SCP1507Tape                |
+| 60 | DebugRagdollMover          |
+| 61 | SurfaceAccessPass          |
+| 62 | GunSCP127                  |
+| 63 | KeycardCustomTaskForce     |
+| 64 | KeycardCustomSite02        |
+| 65 | KeycardCustomManagement    |
+| 66 | KeycardCustomMetalCase     |
 
 # RoleTypeId
 
@@ -88,6 +101,11 @@
 | 20 | ChaosMarauder  |
 | 21 | Overwatch      |
 | 22 | Filmmaker      |
+| 23 | Scp3114        | 
+| 24 | Destroyed      | 
+| 25 | Flamingo       | 
+| 26 | AlphaFlamingo  | 
+| 27 | ZombieFlamingo | 
 
 # Team
 
@@ -100,3 +118,4 @@
 |  4 | ClassD           |
 |  5 | Dead             |
 |  6 | OtherAlive       |
+|  7 | Flamingos        |
