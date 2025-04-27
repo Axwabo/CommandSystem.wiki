@@ -6,6 +6,14 @@ The player list is obtained using `RAUtils.ProcessPlayerIdOrNamesList` (overwrit
 
 See also: [[custom player selectors | Selectors]]
 
+> [!TIP]
+> If you'd like to use the `LabAPI Player` wrappers, invoke:
+> - `Player.Get` if you only have one `ReferenceHub`
+> - the `ToPlayers` extension methods to select each player per `ReferenceHub` from an `IEnumerable` (including `List`)
+> - the `ToPlayerList` extension methods to collect `ReferenceHub` instances to a list
+> 
+> The extension methods can be found in `Axwabo.CommandSystem.Extensions.ReferenceHubEnumerableExtensions`
+
 # UnifiedTargetingCommand
 
 Supplies the player list as an argument to execute the command.
@@ -21,6 +29,7 @@ using System;
 using System.Collections.Generic;
 using Axwabo.CommandSystem.Attributes;
 using Axwabo.CommandSystem.Commands;
+using Axwabo.CommandSystem.Extensions;
 using CustomPlayerEffects;
 
 [CommandProperties(CommandHandlerType.RemoteAdmin, "speed", "Grants an infinite speed boost of 20% to the specified players.")]
@@ -29,8 +38,8 @@ public sealed class SpeedCommand : UnifiedTargetingCommand
 
     protected override CommandResult ExecuteOnTargets(List<ReferenceHub> targets, ArraySegment<string> arguments, CommandSender sender)
     {
-        foreach (var hub in targets)
-            hub.playerEffectsController.GetEffect<MovementBoost>().ServerSetState(20);
+        foreach (var player in targets.ToPlayers())
+            player.EnableEffect<MovementBoost>(20);
         return "Speed granted!";
     }
 
